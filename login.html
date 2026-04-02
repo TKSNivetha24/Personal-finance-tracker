@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker - Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="login-page" class="container">
+    <h1>Login</h1>
+    <form id="login-form">
+      <div class="input-container">
+        <input type="text" id="username" placeholder="Enter Username" required>
+        <span class="error-message" id="username-error">Username is required</span>
+      </div>
+      <div class="input-container">
+        <input type="password" id="password" placeholder="Enter Password" required>
+        <span class="error-message" id="password-error">Password is required</span>
+      </div>
+      <button type="submit" id="login-btn">Login</button>
+    </form>
+    <div id="loading" class="loading hidden">Logging in...</div>
+  </div>
+
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+
+      // Validate form inputs
+      let valid = true;
+      if (username === "") {
+        document.getElementById("username-error").classList.add('visible');
+        valid = false;
+      } else {
+        document.getElementById("username-error").classList.remove('visible');
+      }
+
+      if (password === "") {
+        document.getElementById("password-error").classList.add('visible');
+        valid = false;
+      } else {
+        document.getElementById("password-error").classList.remove('visible');
+      }
+
+      // If valid, show loading and proceed to login
+      if (valid) {
+        document.getElementById("loading").classList.remove('hidden');
+        setTimeout(function() { // Simulate login delay
+          localStorage.setItem('username', username);
+          localStorage.setItem('password', password);
+          window.location.href = 'profile.html'; // Redirect to Profile page after login
+        }, 1500);
+      } else {
+        // Add shake animation for error
+        document.getElementById("login-form").classList.add('shake');
+        setTimeout(function() {
+          document.getElementById("login-form").classList.remove('shake');
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>

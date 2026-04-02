@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Profile Page -->
+  <div id="profile-page" class="container">
+    <h1>Welcome, <span id="profile-username"></span>!</h1>
+    <button id="go-to-tracker">Go to Finance Tracker</button>
+    <button id="go-to-expenses">View Expenses</button>
+    <button id="go-to-records">View Records</button>
+    <button id="go-to-monthly-records">View Monthly Records</button>
+    <button id="go-to-yearly-records">View Yearly Records</button>
+    <button id="logout-from-profile">Logout</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const username = localStorage.getItem('username');
+      if (!username) {
+        window.location.href = 'login.html'; // Redirect to Login page if no user is logged in
+        return;
+      }
+
+      document.getElementById('profile-username').textContent = username;
+
+      document.getElementById('go-to-tracker').addEventListener('click', function() {
+        window.location.href = 'finance-tracker.html';
+      });
+
+      document.getElementById('go-to-expenses').addEventListener('click', function() {
+        window.location.href = 'expenses.html';
+      });
+
+      document.getElementById('go-to-records').addEventListener('click', function() {
+        window.location.href = 'records.html';
+      });
+
+      document.getElementById('go-to-monthly-records').addEventListener('click', function() {
+        window.location.href = 'monthly-records.html';
+      });
+
+      document.getElementById('go-to-yearly-records').addEventListener('click', function() {
+        window.location.href = 'yearly-records.html';
+      });
+
+      document.getElementById('logout-from-profile').addEventListener('click', function() {
+        // Clear user-specific data from localStorage
+        localStorage.removeItem('username');
+        localStorage.removeItem('totalIncome');
+        localStorage.removeItem('totalExpenses');
+        localStorage.removeItem('incomes');
+        localStorage.removeItem('expenses');
+
+        window.location.href = 'login.html'; // Redirect to Login page on logout
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Records</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Records Section -->
+  <div id="records-section" class="container">
+    <h1>All Records</h1>
+
+    <!-- Income Records -->
+    <h2>Income Records</h2>
+    <ul id="income-records"></ul>
+
+    <!-- Expense Records -->
+    <h2>Expense Records</h2>
+    <ul id="expense-records"></ul>
+
+    <button id="back-to-profile-from-records">Back to Profile</button>
+  </div>
+
+  <script>
+    // Load income and expense records from localStorage and display them
+    function loadRecords() {
+      const incomes = JSON.parse(localStorage.getItem('incomes')) || [];
+      const expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+
+      const incomeRecords = document.getElementById('income-records');
+      const expenseRecords = document.getElementById('expense-records');
+
+      incomeRecords.innerHTML = ''; // Clear existing income records
+      expenseRecords.innerHTML = ''; // Clear existing expense records
+
+      // Display income records
+      incomes.forEach(income => {
+        const li = document.createElement('li');
+        li.textContent = `${income.source}: ₹${income.amount}`; // Use backticks for template literals
+        incomeRecords.appendChild(li);
+      });
+
+      // Display expense records
+      expenses.forEach(expense => {
+        const li = document.createElement('li');
+        li.textContent = `${expense.name}: ₹${expense.amount}`; // Use backticks for template literals
+        expenseRecords.appendChild(li);
+      });
+    }
+
+    document.getElementById("back-to-profile-from-records").addEventListener("click", function () {
+      window.location.href = 'profile.html'; // Redirect to Profile page
+    });
+
+    // Load records on page load
+    loadRecords();
+  </script>
+</body>
+</html>

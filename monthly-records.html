@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Records</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Monthly Records Section -->
+  <div id="monthly-records-section" class="container">
+    <h1>Monthly Records</h1>
+
+    <!-- Income Records for Month -->
+    <h2>Income for the Month</h2>
+    <ul id="monthly-income-records"></ul>
+
+    <!-- Expense Records for Month -->
+    <h2>Expenses for the Month</h2>
+    <ul id="monthly-expense-records"></ul>
+
+    <button id="back-to-profile-from-monthly-records">Back to Profile</button>
+  </div>
+
+  <script>
+    // Load income and expense records from localStorage and filter them by month
+    function loadMonthlyRecords() {
+      const incomes = JSON.parse(localStorage.getItem('incomes')) || [];
+      const expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+
+      const monthlyIncomeRecords = document.getElementById('monthly-income-records');
+      const monthlyExpenseRecords = document.getElementById('monthly-expense-records');
+
+      monthlyIncomeRecords.innerHTML = ''; // Clear existing income records
+      monthlyExpenseRecords.innerHTML = ''; // Clear existing expense records
+
+      // For now, we're displaying all records (filtering by month can be implemented later)
+      incomes.forEach(income => {
+        const li = document.createElement('li');
+        li.textContent = `${income.source}: ₹${income.amount}`; // Use backticks for template literals
+        monthlyIncomeRecords.appendChild(li);
+      });
+
+      expenses.forEach(expense => {
+        const li = document.createElement('li');
+        li.textContent = `${expense.name}: ₹${expense.amount}`; // Use backticks for template literals
+        monthlyExpenseRecords.appendChild(li);
+      });
+    }
+
+    document.getElementById("back-to-profile-from-monthly-records").addEventListener("click", function () {
+      window.location.href = 'profile.html'; // Redirect to Profile page
+    });
+
+    // Load monthly records on page load
+    loadMonthlyRecords();
+  </script>
+</body>
+</html>

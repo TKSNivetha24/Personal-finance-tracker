@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yearly Records</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Yearly Records Section -->
+  <div id="yearly-records-section" class="container">
+    <h1>Yearly Records</h1>
+
+    <!-- Income Records for Year -->
+    <h2>Income for the Year</h2>
+    <ul id="yearly-income-records"></ul>
+
+    <!-- Expense Records for Year -->
+    <h2>Expenses for the Year</h2>
+    <ul id="yearly-expense-records"></ul>
+
+    <button id="back-to-profile-from-yearly-records">Back to Profile</button>
+  </div>
+
+  <script>
+    // Load income and expense records from localStorage and filter them by year
+    function loadYearlyRecords() {
+      const incomes = JSON.parse(localStorage.getItem('incomes')) || [];
+      const expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+
+      const yearlyIncomeRecords = document.getElementById('yearly-income-records');
+      const yearlyExpenseRecords = document.getElementById('yearly-expense-records');
+
+      yearlyIncomeRecords.innerHTML = ''; // Clear existing income records
+      yearlyExpenseRecords.innerHTML = ''; // Clear existing expense records
+
+      // Display income records
+      incomes.forEach(income => {
+        const li = document.createElement('li');
+        li.textContent = `${income.source}: ₹${income.amount}`; // Corrected with backticks
+        yearlyIncomeRecords.appendChild(li);
+      });
+
+      // Display expense records
+      expenses.forEach(expense => {
+        const li = document.createElement('li');
+        li.textContent = `${expense.name}: ₹${expense.amount}`; // Corrected with backticks
+        yearlyExpenseRecords.appendChild(li);
+      });
+    }
+
+    document.getElementById("back-to-profile-from-yearly-records").addEventListener("click", function () {
+      window.location.href = 'profile.html'; // Redirect to Profile page
+    });
+
+    // Load yearly records on page load
+    loadYearlyRecords();
+  </script>
+</body>
+</html>

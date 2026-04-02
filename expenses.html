@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expenses</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Expenses Section -->
+  <div id="expenses-section" class="container">
+    <h1>Expenses</h1>
+    <ul id="expenses-list"></ul>
+    <button id="back-to-profile-from-expenses">Back to Profile</button>
+  </div>
+
+  <script>
+    // Load expenses from localStorage and display them
+    function loadExpenses() {
+      const expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+      const expensesList = document.getElementById('expenses-list');
+      expensesList.innerHTML = ''; // Clear existing content
+
+      expenses.forEach(expense => {
+        const li = document.createElement('li');
+        li.textContent = `${expense.name}: ₹${expense.amount}`; // Use backticks for template literals
+        expensesList.appendChild(li);
+      });
+    }
+
+    document.getElementById("back-to-profile-from-expenses").addEventListener("click", function () {
+      window.location.href = 'profile.html'; // Redirect to Profile page
+    });
+
+    // Load expenses on page load
+    loadExpenses();
+  </script>
+</body>
+</html>

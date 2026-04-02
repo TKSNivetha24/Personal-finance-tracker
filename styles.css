@@ -1,0 +1,126 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-image: url(https://img.freepik.com/free-photo/stock-market-exchange-economics-investment-graph_53876-167143.jpg?w=740&t=st=1725804834~exp=1725805434~hmac=c241fe9f3e7b2c01d1d9881cbf3ff0cc1d290129923c774af084597e258d323a);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 20px;
+}
+
+.container {
+  max-width: 400px; /* Same width as login and profile pages */
+  margin: 70px auto; /* Adjusted margin for better positioning */
+  padding: 20px; /* Reduced padding for uniformity */
+  border-radius: 10px; /* Consistent border radius */
+  box-shadow: 0 0 8px rgba(243, 83, 83, 0.1);
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: 16px; /* Reduced font size to match */
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 10px; /* Reduced button padding */
+  margin: 8px 0; /* Adjusted margin */
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px; /* Reduced button text size */
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: rgb(232, 9, 131);
+  font-size: 24px; /* Reduced header text size */
+}
+
+h2 {
+  font-size: 20px; /* Adjusted subheader text size */
+}
+
+.form-container {
+  margin-bottom: 10px; /* Adjusted margin */
+  padding: 10px; /* Reduced padding for consistency */
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+input[type="text"], input[type="number"], input[type="password"] {
+  width: 90%;
+  padding: 8px; /* Adjusted input padding */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  margin-bottom: 8px; /* Adjusted margin */
+  font-size: 16px; /* Reduced input text size */
+}
+
+.summary {
+  text-align: center;
+  margin-bottom: 10px; /* Adjusted margin */
+}
+
+p {
+  font-size: 16px; /* Reduced paragraph text size */
+  margin: 8px 0;
+}
+
+ul {
+  list-style-type: none;
+  margin: 8px 0;
+  padding: 0;
+}
+
+ul li {
+  padding: 8px; /* Adjusted padding for list items */
+  background-color: #f9f9f9;
+  margin-bottom: 5px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #ccc;
+  font-size: 14px; /* Reduced list item text size */
+}
+
+.table-container {
+  margin-top: 15px; /* Adjusted margin */
+  padding: 10px; /* Adjusted padding for uniformity */
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px; /* Reduced table font size */
+}
+
+table th, table td {
+  padding: 8px; /* Adjusted padding for table cells */
+  border: 1px solid #ccc;
+  text-align: left;
+}
